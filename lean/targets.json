@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-013454-0182-SchoenfieldIsolatedEvenPrimeGaps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c61a086a550d362d41410b577177ff0f09c8a3c1f57755864689fe69f1eba71c",
+      "source": {
+        "revision": "62d61f130b100aad1f29b09b7746125be74ff01d",
+        "path": "README.md",
+        "sha256": "e18370e85f40bba8ee6d3e859f055f551fc1c51670327f8c46f9ac975fd0156e",
+        "authors": [
+          "Jon E. Schoenfield"
+        ],
+        "locator": "Jon E. Schoenfield, OEIS A368640, revision nine, lines five through eight, the explicit adjacent gap conditions and the conjecture that no term is minus one.",
+        "prior_credit": "Jon E. Schoenfield proposed this conjecture in January 2024. The explicit test in A368640 concerns the selected gap. Seven ends the progression three, five, seven, yet it qualifies for the gap of four to eleven. The indexed gap definition in Open Math Agents is by max-otc."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every positive even integer occur as an isolated gap between consecutive primes? Equivalently, for every integer $n\\ge 1$, is there an integer $i\\ge 1$ such that\n\n$$g_i=2n,\\qquad g_{i-1}\\ne 2n,\\qquad g_{i+1}\\ne 2n\\,?$$",
+          "title": "Isolated occurrences of every even gap between consecutive primes",
+          "value": "One occurrence of each length suffices, but the gap must resist extension on either side. This extra condition matters even for the smallest length. The first ordinary twin pair begins at three and the first isolated pair begins at eleven."
+        },
+        "zh": {
+          "statement": "每个正偶数都能作为连续素数之间的间隔孤立出现吗？也就是说，对每个正整数 $n$，是否都存在整数 $i\\ge 1$，使得\n\n$$g_i=2n,\\qquad g_{i-1}\\ne 2n,\\qquad g_{i+1}\\ne 2n\\,?$$",
+          "title": "所有正偶数都能孤立地出现在连续素数间隔中吗",
+          "value": "每种长度只需出现一次，但向左右都不能延伸出相同长度的间隔。即使最短的正偶数间隔也体现了区别。第一对孪生素数从三开始，第一对单独出现的孪生素数从十一开始。"
+        }
+      }
+    }
+  }
 }
