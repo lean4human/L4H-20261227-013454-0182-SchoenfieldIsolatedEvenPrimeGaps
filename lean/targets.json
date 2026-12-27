@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c61a086a550d362d41410b577177ff0f09c8a3c1f57755864689fe69f1eba71c",
-      "source": {
-        "revision": "62d61f130b100aad1f29b09b7746125be74ff01d",
-        "path": "README.md",
-        "sha256": "e18370e85f40bba8ee6d3e859f055f551fc1c51670327f8c46f9ac975fd0156e",
-        "authors": [
-          "Jon E. Schoenfield"
-        ],
-        "locator": "Jon E. Schoenfield, OEIS A368640, revision nine, lines five through eight, the explicit adjacent gap conditions and the conjecture that no term is minus one.",
-        "prior_credit": "Jon E. Schoenfield proposed this conjecture in January 2024. The explicit test in A368640 concerns the selected gap. Seven ends the progression three, five, seven, yet it qualifies for the gap of four to eleven. The indexed gap definition in Open Math Agents is by max-otc."
-      },
       "reading": {
         "en": {
           "statement": "Does every positive even integer occur as an isolated gap between consecutive primes? Equivalently, for every integer $n\\ge 1$, is there an integer $i\\ge 1$ such that\n\n$$g_i=2n,\\qquad g_{i-1}\\ne 2n,\\qquad g_{i+1}\\ne 2n\\,?$$",
@@ -35,7 +23,43 @@
           "title": "所有正偶数都能孤立地出现在连续素数间隔中吗",
           "value": "每种长度只需出现一次，但向左右都不能延伸出相同长度的间隔。即使最短的正偶数间隔也体现了区别。第一对孪生素数从三开始，第一对单独出现的孪生素数从十一开始。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first gap has size one, so every positive even gap has a predecessor. The initial sequence value two is fixed. Lines six and seven clarify the wording on line five. A progression ending at the lower endpoint is allowed, as at the printed value seven for index two. The two outer gaps may coincide.",
+        "correspondence": {
+          "conclusion": "Every positive even length occurs at least once as a gap different from both immediate neighbors.",
+          "correspondence": "The gap at index k plus one starts at the second of four consecutive primes. Comparing the left and right differences with twice n gives precisely the two exclusions on line six. A nonempty set of eligible primes has a minimum. Its absence gives minus one and the initial term is two. Thus the existential statement is equivalent to the full conjecture.",
+          "definitions": "Primes are indexed by natural numbers starting at zero. The positive integer n fixes the desired gap of twice n. The middle gap is at index k plus one for a natural number k.",
+          "hypotheses": "List the primes as $p_0=2<p_1=3<p_2=5<\\cdots$. For every integer $i\\ge 0$ write $g_i=p_{i+1}-p_i$. A gap $g_i$ with $i\\ge 1$ is isolated if both adjacent gaps differ from it. The two adjacent gaps may be equal to each other.",
+          "reviewer": "site-review-kppPHLYBwpVMjKCUnnEo0eDSGzPcq0SId8vdQ4dL9k8",
+          "scope": "The first gap has size one, so every positive even gap has a predecessor. The initial sequence value two is fixed. Lines six and seven clarify the wording on line five. A progression ending at the lower endpoint is allowed, as at the printed value seven for index two. The two outer gaps may coincide.",
+          "source_statement": "Does every positive even integer occur as an isolated gap between consecutive primes? Equivalently, for every integer $n\\ge 1$, is there an integer $i\\ge 1$ such that\n\n$$g_i=2n,\\qquad g_{i-1}\\ne 2n,\\qquad g_{i+1}\\ne 2n\\,?$$"
+        },
+        "dependencies": "Natural number arithmetic and the increasing enumeration of the primes starting at two.",
+        "domains": "Primes are indexed by natural numbers starting at zero. The positive integer n fixes the desired gap of twice n. The middle gap is at index k plus one for a natural number k.",
+        "evidence": {
+          "audit_sha256": "c44cd73d6b39ca9cf164fb4326a2dffff89f51957a01de183b270623b50c2e32",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9029aa84ea29792e1d0c60ad82ea7224e382da4973ebb7124c22f74a1811ec2a"
+        },
+        "nonvacuity": "The consecutive primes seven, eleven, thirteen and seventeen give gaps four, two and four. The two earlier twin pairs share the prime five and both fail the test.",
+        "preparer": "site-publication-62d61f130b100aad1f29b09b7746125be74ff01d",
+        "reviewer": "site-review-kppPHLYBwpVMjKCUnnEo0eDSGzPcq0SId8vdQ4dL9k8",
+        "source_sha256": "e18370e85f40bba8ee6d3e859f055f551fc1c51670327f8c46f9ac975fd0156e",
+        "target_digest": "c61a086a550d362d41410b577177ff0f09c8a3c1f57755864689fe69f1eba71c"
+      },
+      "source": {
+        "authors": [
+          "Jon E. Schoenfield"
+        ],
+        "locator": "Jon E. Schoenfield, OEIS A368640, revision nine, lines five through eight, the explicit adjacent gap conditions and the conjecture that no term is minus one.",
+        "path": "README.md",
+        "prior_credit": "Jon E. Schoenfield proposed this conjecture in January 2024. The explicit test in A368640 concerns the selected gap. Seven ends the progression three, five, seven, yet it qualifies for the gap of four to eleven. The indexed gap definition in Open Math Agents is by max-otc.",
+        "revision": "62d61f130b100aad1f29b09b7746125be74ff01d",
+        "sha256": "e18370e85f40bba8ee6d3e859f055f551fc1c51670327f8c46f9ac975fd0156e"
+      },
+      "state": "ready",
+      "target_digest": "c61a086a550d362d41410b577177ff0f09c8a3c1f57755864689fe69f1eba71c"
     }
   }
 }
