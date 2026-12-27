@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first gap is one, so every positive even candidate has index at least one and has both neighbors.",
+      "clause": "size",
+      "conclusion": "The middle gap at the successor of the witness index equals exactly the prescribed even length.",
+      "definitions": "The gap is the successor prime minus the current prime in the increasing enumeration of all primes.",
+      "dependencies": "The prime enumeration is infinite and strictly increasing, so the natural subtraction represents ordinary positive difference.",
+      "hypotheses": "The target length is twice a positive natural, and the prime-index enumeration starts at two.",
+      "nonvacuity": "The indexed primes eleven and thirteen give a concrete qualifying gap of length two.",
+      "quantifiers": "For every positive half length the same witness is used by the equality and the two inequalities.",
+      "scope_and_credit": "This matches the equality in line six and the choice of positive even lengths from the entry definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The gap from seven to eleven remains allowed although seven terminates a progression of gap two.",
+      "clause": "left",
+      "conclusion": "The left neighbor must differ from the prescribed length, without any required comparison to the right neighbor.",
+      "definitions": "The Lean witness is the previous gap index, so the left neighbor of the chosen gap is exactly the witness-index gap.",
+      "dependencies": "Reindexing an allowed middle index as the successor of a natural number loses no positive even occurrence.",
+      "hypotheses": "A selected gap at index one is allowed, in which case its predecessor is the first gap of length one.",
+      "nonvacuity": "The verified gap of four from seven to eleven has a smaller left neighbor of length two.",
+      "quantifiers": "The predecessor gap condition is imposed on the same witness as the selected middle gap.",
+      "scope_and_credit": "The explicit previous-prime difference in line six resolves the broader reading of the prose in line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate from 199 to 211 fails on the right because the next step to 223 is also twelve.",
+      "clause": "right",
+      "conclusion": "The right neighbor differs from the selected prescribed length and can equal the left neighbor.",
+      "definitions": "The right neighbor is the difference between the prime after the upper endpoint and that upper endpoint.",
+      "dependencies": "The successor enumeration and the finite replay independently establish the stated boundary examples.",
+      "hypotheses": "Infinitely many primes guarantee the upper endpoint always has a successor in the same enumeration.",
+      "nonvacuity": "The candidate from 467 to 479 has next step eight and therefore passes the right-hand test for twelve.",
+      "quantifiers": "The right neighbor test applies at the successor of the selected gap for the same witness index.",
+      "scope_and_credit": "This clause matches the second successor test of line six and the maximal one-gap block in line seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no demand for infinitely many occurrences at any size. The gap of one is deliberately outside the domain.",
+      "clause": "never",
+      "conclusion": "Every positive domain value must have an isolated occurrence, equivalent to the sentinel never being used.",
+      "definitions": "The absence sentinel is returned exactly when the set of indices satisfying all three gap tests is empty.",
+      "dependencies": "Any nonempty set of eligible natural indices has a least member, and increasing primes convert it to the least qualifying start.",
+      "hypotheses": "The index zero entry already equals two, so the positive-length domain accounts for the only remaining cases.",
+      "nonvacuity": "The first forty-one positive half lengths all have qualifying indices in the independently verified finite scan.",
+      "quantifiers": "The proposition requires at least one occurrence separately for each positive half length, with no bound on index.",
+      "scope_and_credit": "Line eight is the original conjecture, first introduced in revision seven by the author shown in the public history.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9029aa84ea29792e1d0c60ad82ea7224e382da4973ebb7124c22f74a1811ec2a",
+  "repository": "lean4human/L4H-20261227-013454-0182-SchoenfieldIsolatedEvenPrimeGaps",
+  "reviewer_operation": "site-review-kppPHLYBwpVMjKCUnnEo0eDSGzPcq0SId8vdQ4dL9k8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source fixes the first prime convention separately, then asks whether every positive even length has a consecutive-prime occurrence that does not extend to either side with the same length. The three tests in the Lean body refer to successive gaps, with a positive middle index. The excluded index-zero gap is one and could never witness a positive even length. The least-start convention is equivalent to existence for each admissible length, and the negative sentinel captures emptiness. The finite replay checks the source examples, including the permitted equality of the two neighbors at gap four.",
+  "source_digest": "e18370e85f40bba8ee6d3e859f055f551fc1c51670327f8c46f9ac975fd0156e",
+  "target_id": "proposition"
+}

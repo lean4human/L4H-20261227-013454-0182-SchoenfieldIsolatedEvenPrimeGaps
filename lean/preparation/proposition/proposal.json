@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "NextPrime(p) - p = 2n",
+      "id": "size",
+      "lean_fragment": "schoenfieldGap (k + 1) = 2 * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p - PreviousPrime(p)",
+      "id": "left",
+      "lean_fragment": "schoenfieldGap k ≠ 2 * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "NextPrime(NextPrime(p)) - NextPrime(p)",
+      "id": "right",
+      "lean_fragment": "schoenfieldGap (k + 2) ≠ 2 * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is never -1",
+      "id": "never",
+      "lean_fragment": "∀ n : ℕ, 0 < n → ∃ k : ℕ,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-62d61f130b100aad1f29b09b7746125be74ff01d",
+  "reading": {
+    "en": {
+      "contribution": "One occurrence of each length suffices, but the gap must resist extension on either side. This extra condition matters even for the smallest length. The first ordinary twin pair begins at three and the first isolated pair begins at eleven.",
+      "credit": "Jon E. Schoenfield proposed this conjecture in January 2024. The explicit test in A368640 concerns the selected gap. Seven ends the progression three, five, seven, yet it qualifies for the gap of four to eleven. The indexed gap definition in Open Math Agents is by max-otc.",
+      "motivation": "The first two gaps of twelve touch at 211, so neither qualifies. The gap from 467 to 479 has neighbors of lengths four and eight. Does every even length eventually stand alone?",
+      "statement": "Does every positive even integer occur as an isolated gap between consecutive primes? Equivalently, for every integer $n\\ge 1$, is there an integer $i\\ge 1$ such that\n\n$$g_i=2n,\\qquad g_{i-1}\\ne 2n,\\qquad g_{i+1}\\ne 2n\\,?$$",
+      "title": "Isolated occurrences of every even gap between consecutive primes"
+    },
+    "zh": {
+      "contribution": "每种长度只需出现一次，但向左右都不能延伸出相同长度的间隔。即使最短的正偶数间隔也体现了区别。第一对孪生素数从三开始，第一对单独出现的孪生素数从十一开始。",
+      "credit": "Jon E. Schoenfield 于 2024 年 1 月提出这一猜想。A368640 的明确判据针对选中的间隔。七虽然是三、五、七的末项，从七到十一的间隔四仍然合格。Open Math Agents 中按序号定义素数间隔的作者为 max-otc。",
+      "motivation": "最早的两个长度为十二的间隔在 211 相接，都不合格。从 467 到 479 的间隔两侧分别是四和八。每种正偶数长度最终都能孤立出现吗？",
+      "statement": "每个正偶数都能作为连续素数之间的间隔孤立出现吗？也就是说，对每个正整数 $n$，是否都存在整数 $i\\ge 1$，使得\n\n$$g_i=2n,\\qquad g_{i-1}\\ne 2n,\\qquad g_{i+1}\\ne 2n\\,?$$",
+      "title": "所有正偶数都能孤立地出现在连续素数间隔中吗"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-013454-0182-SchoenfieldIsolatedEvenPrimeGaps",
+  "review_scope": {
+    "boundary_cases": "The first gap has size one, so every positive even gap has a predecessor. The initial sequence value two is fixed. Lines six and seven clarify the wording on line five. A progression ending at the lower endpoint is allowed, as at the printed value seven for index two. The two outer gaps may coincide.",
+    "correspondence": {
+      "conclusion": "Every positive even length occurs at least once as a gap different from both immediate neighbors.",
+      "correspondence": "The gap at index k plus one starts at the second of four consecutive primes. Comparing the left and right differences with twice n gives precisely the two exclusions on line six. A nonempty set of eligible primes has a minimum. Its absence gives minus one and the initial term is two. Thus the existential statement is equivalent to the full conjecture.",
+      "definitions": "Primes are indexed by natural numbers starting at zero. The positive integer n fixes the desired gap of twice n. The middle gap is at index k plus one for a natural number k.",
+      "hypotheses": "List the primes as $p_0=2<p_1=3<p_2=5<\\cdots$. For every integer $i\\ge 0$ write $g_i=p_{i+1}-p_i$. A gap $g_i$ with $i\\ge 1$ is isolated if both adjacent gaps differ from it. The two adjacent gaps may be equal to each other.",
+      "reviewer": "site-review-kppPHLYBwpVMjKCUnnEo0eDSGzPcq0SId8vdQ4dL9k8",
+      "scope": "The first gap has size one, so every positive even gap has a predecessor. The initial sequence value two is fixed. Lines six and seven clarify the wording on line five. A progression ending at the lower endpoint is allowed, as at the printed value seven for index two. The two outer gaps may coincide.",
+      "source_statement": "Does every positive even integer occur as an isolated gap between consecutive primes? Equivalently, for every integer $n\\ge 1$, is there an integer $i\\ge 1$ such that\n\n$$g_i=2n,\\qquad g_{i-1}\\ne 2n,\\qquad g_{i+1}\\ne 2n\\,?$$"
+    },
+    "dependencies": "Natural number arithmetic and the increasing enumeration of the primes starting at two.",
+    "domains": "Primes are indexed by natural numbers starting at zero. The positive integer n fixes the desired gap of twice n. The middle gap is at index k plus one for a natural number k.",
+    "nonvacuity": "The consecutive primes seven, eleven, thirteen and seventeen give gaps four, two and four. The two earlier twin pairs share the prime five and both fail the test.",
+    "preparer": "site-publication-62d61f130b100aad1f29b09b7746125be74ff01d",
+    "reviewer": "site-review-kppPHLYBwpVMjKCUnnEo0eDSGzPcq0SId8vdQ4dL9k8",
+    "source_sha256": "e18370e85f40bba8ee6d3e859f055f551fc1c51670327f8c46f9ac975fd0156e",
+    "target_digest": "c61a086a550d362d41410b577177ff0f09c8a3c1f57755864689fe69f1eba71c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jon E. Schoenfield"
+    ],
+    "locator": "Jon E. Schoenfield, OEIS A368640, revision nine, lines five through eight, the explicit adjacent gap conditions and the conjecture that no term is minus one.",
+    "path": "README.md",
+    "prior_credit": "Jon E. Schoenfield proposed this conjecture in January 2024. The explicit test in A368640 concerns the selected gap. Seven ends the progression three, five, seven, yet it qualifies for the gap of four to eleven. The indexed gap definition in Open Math Agents is by max-otc.",
+    "revision": "62d61f130b100aad1f29b09b7746125be74ff01d",
+    "sha256": "e18370e85f40bba8ee6d3e859f055f551fc1c51670327f8c46f9ac975fd0156e"
+  },
+  "source_digest": "e18370e85f40bba8ee6d3e859f055f551fc1c51670327f8c46f9ac975fd0156e",
+  "sources": {
+    "README.md": {
+      "sha256": "e18370e85f40bba8ee6d3e859f055f551fc1c51670327f8c46f9ac975fd0156e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Nth\n\nnoncomputable def schoenfieldGap (k : ℕ) : ℕ :=\n  Nat.nth Nat.Prime (k + 1) - Nat.nth Nat.Prime k\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∃ k : ℕ,\n    schoenfieldGap (k + 1) = 2 * n ∧\n    schoenfieldGap k ≠ 2 * n ∧\n    schoenfieldGap (k + 2) ≠ 2 * n\n",
+    "state": "preparing",
+    "target_digest": "c61a086a550d362d41410b577177ff0f09c8a3c1f57755864689fe69f1eba71c"
+  },
+  "target_id": "proposition"
+}
